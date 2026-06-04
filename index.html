@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mira — AI Hiring Consultant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --yellow:      #FFDE2F;
+      --yellow-soft: #FFE67B;
+      --yellow-pale: #FFF3C2;
+      --black:       #231F20;
+      --white:       #FFFFFF;
+      --green:       #085041;
+      --green-mid:   #1D9E75;
+      --font:        'Montserrat', "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--black); -webkit-font-smoothing: antialiased; }
+
+    /* ── section ── */
+    .section {
+      background: var(--black);
+      padding: 96px 0;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    /* ══════════════
+       LEFT
+    ══════════════ */
+    .left { display: flex; flex-direction: column; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 22px;
+    }
+    .eyebrow-dot { color: var(--yellow); }
+
+    .title {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .title-hl {
+      background: linear-gradient(180deg, transparent 62%, rgba(255,222,47,.26) 62%);
+      padding: 0 2px;
+    }
+
+    .desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    /* bullets — hollow ring, clickable */
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 38px;
+    }
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #bbb;
+      line-height: 1.5;
+      cursor: pointer;
+      padding: 6px 10px 6px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: border-color .2s, color .2s, background .2s;
+      position: relative;
+    }
+    .bullet-item:hover {
+      border-color: rgba(255,222,47,.15);
+      background: rgba(255,222,47,.03);
+      color: #ddd;
+    }
+    .bullet-item:hover .try-hint { opacity: 1; }
+
+    /* hollow ring */
+    .bring {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,222,47,.35);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      flex: 0 0 20px;
+      margin-top: 2px;
+      transition: border-color .2s;
+    }
+    .bullet-item:hover .bring {
+      border-color: rgba(255,222,47,.7);
+    }
+    .bring-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,222,47,.4);
+      transition: background .2s;
+    }
+    .bullet-item:hover .bring-dot { background: var(--yellow); }
+
+    /* "try here" hint — very subtle */
+    .try-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,222,47,.4);
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none;
+    }
+
+    /* CTA */
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      text-decoration: none;
+      transition: filter .15s, transform .15s;
+      box-shadow: 0 6px 20px rgba(255,222,47,.18);
+    }
+    .cta:hover { filter: brightness(.93); transform: translateY(-1px); }
+    .cta-av {
+      width: 22px; height: 22px;
+      background: var(--black);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--yellow);
+      flex: 0 0 22px;
+    }
+
+    /* ══════════════
+       RIGHT — shell
+    ══════════════ */
+    .shell {
+      background: #111;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #232323;
+      box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.03);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* uplers logo */
+    .shell-logo {
+      position: absolute;
+      top: 13px; right: 16px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #3a3a3a;
+    }
+    .shell-logo-mark {
+      width: 17px; height: 17px;
+      background: var(--yellow);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    /* chrome */
+    .chrome {
+      background: #0d0d0d;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #1a1a1a;
+      flex: 0 0 auto;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r{background:#ff5f57} .dot-y{background:#febc2e} .dot-g{background:#28c840}
+    .chrome-title { font-size: 12px; font-weight: 600; color: #363636; margin-left: 8px; }
+
+    /* mira header */
+    .mira-hdr {
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-bottom: 1px solid #1a1a1a;
+      background: #111;
+      flex: 0 0 auto;
+    }
+    .mav {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--yellow);
+      flex: 0 0 34px;
+      border: 1.5px solid rgba(255,222,47,.16);
+    }
+    .mav-sm {
+      width: 27px; height: 27px;
+      border-radius: 50%;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--yellow);
+      flex: 0 0 27px;
+    }
+    .hdr-name { font-size: 13px; font-weight: 700; color: var(--white); }
+    .hdr-sub {
+      font-size: 11px;
+      color: #28c840;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .pulse {
+      width: 6px; height: 6px;
+      background: #28c840;
+      border-radius: 50%;
+      animation: pulse 2.2s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+
+    /* ── viewport ── */
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      height: 480px;
+      flex: 0 0 480px;
+    }
+
+    /* ── messages ── */
+    .msgs {
+      padding: 15px 15px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .msg { display: flex; gap: 8px; align-items: flex-end; }
+    .msg.me { flex-direction: row-reverse; }
+
+    .bubble {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 4px 14px 14px 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #ccc;
+      background: #1c1c1c;
+    }
+    .bubble.me {
+      background: var(--yellow);
+      color: var(--black);
+      border-radius: 14px 14px 4px 14px;
+      font-weight: 600;
+    }
+
+    /* typing dots */
+    .tdots {
+      display: flex; gap: 5px; align-items: center;
+      padding: 11px 14px;
+      background: #1c1c1c;
+      border-radius: 4px 14px 14px 14px;
+    }
+    .td { width: 7px; height: 7px; border-radius: 50%; background: #444; }
+    .td:nth-child(1){animation:td 1s ease infinite 0s}
+    .td:nth-child(2){animation:td 1s ease infinite .17s}
+    .td:nth-child(3){animation:td 1s ease infinite .34s}
+    @keyframes td { 0%,80%,100%{transform:translateY(0);background:#444}40%{transform:translateY(-5px);background:#888} }
+
+    /* profile cards */
+    .profile-wrap { display: flex; flex-direction: column; gap: 7px; max-width: 90%; }
+    .pcard {
+      background: #181818;
+      border: 1px solid #252525;
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+    .pcard.sel {
+      border-color: rgba(255,222,47,.4);
+      background: rgba(255,222,47,.03);
+    }
+    .pcard-top {
+      display: flex; align-items: center; gap: 9px; margin-bottom: 8px;
+    }
+    .pav {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 10px; font-weight: 800;
+      color: var(--black);
+      flex: 0 0 30px;
+    }
+    .pname { font-size: 12px; font-weight: 700; color: var(--white); }
+    .prole { font-size: 10.5px; color: #555; margin-top: 1px; }
+    .pscore { margin-left: auto; text-align: right; }
+    .pscore-n { font-size: 16px; font-weight: 800; color: var(--yellow); line-height: 1; }
+    .pscore-l { font-size: 9px; color: #555; }
+
+    /* 5-dim bars */
+    .dim-bars { display: flex; flex-direction: column; gap: 4px; }
+    .dbar-row { display: flex; align-items: center; gap: 6px; }
+    .dbar-label { font-size: 9.5px; color: #484848; width: 64px; flex: 0 0 64px; }
+    .dbar-track { flex: 1; height: 3px; background: #242424; border-radius: 999px; }
+    .dbar-fill { height: 100%; border-radius: 999px; }
+    .fi { background: var(--yellow); }
+    .fm { background: #FFE67B; }
+    .fc { background: #28c840; }
+    .fa { background: var(--green-mid); }
+    .fr { background: #4a9eff; }
+
+    /* input bar */
+    .input-bar {
+      padding: 11px 14px;
+      border-top: 1px solid #1a1a1a;
+      display: flex; gap: 9px; align-items: center;
+      background: #0f0f0f;
+      flex: 0 0 auto;
+    }
+    .input-field {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #232323;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      color: #555;
+      font-family: var(--font);
+      display: flex; align-items: center;
+      min-height: 38px;
+      outline: none;
+    }
+    .typed-span { color: var(--yellow); font-weight: 500; }
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 13px;
+      background: var(--yellow);
+      border-radius: 1px;
+      margin-left: 1px;
+      vertical-align: middle;
+      animation: blink .75s ease infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0} }
+    .send-btn {
+      width: 36px; height: 36px;
+      background: var(--yellow);
+      border-radius: 9px;
+      border: none; cursor: pointer;
+      display: grid; place-items: center;
+      flex: 0 0 36px;
+      transition: filter .15s;
+    }
+    .send-btn:hover { filter: brightness(.9); }
+
+    /* ── animation layers (demo mode) ── */
+    .layer {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .layer.on { opacity: 1; pointer-events: auto; }
+
+    /* ── live chat mode ── */
+    .live-view {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      background: #111;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      z-index: 10;
+    }
+    .live-view.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .live-msgs {
+      flex: 1;
+      padding: 15px 15px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+    }
+    .live-msgs::-webkit-scrollbar { width: 4px; }
+    .live-msgs::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+    .live-input-bar {
+      padding: 11px 14px;
+      border-top: 1px solid #1a1a1a;
+      display: flex; gap: 9px; align-items: center;
+      background: #0f0f0f;
+      flex: 0 0 auto;
+    }
+    .live-input {
+      flex: 1;
+      background: #1a1a1a;
+      border: 1px solid #232323;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      color: var(--white);
+      font-family: var(--font);
+      outline: none;
+      min-height: 38px;
+    }
+    .live-input::placeholder { color: #444; }
+    .live-input:focus { border-color: rgba(255,222,47,.25); }
+
+    /* pop animations */
+    @keyframes popIn { from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)} }
+    .pop1{animation:popIn .28s ease .04s both}
+    .pop2{animation:popIn .28s ease .2s both}
+    .pop3{animation:popIn .28s ease .36s both}
+    .pop4{animation:popIn .28s ease .55s both}
+
+    @keyframes selFlash {
+      0%{border-color:#252525;background:#181818}
+      50%{border-color:rgba(255,222,47,.6);background:rgba(255,222,47,.07)}
+      100%{border-color:rgba(255,222,47,.4);background:rgba(255,222,47,.03)}
+    }
+    .flash { animation: selFlash .4s ease forwards; }
+
+    /* live message pop */
+    @keyframes msgPop { from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)} }
+    .msg-new { animation: msgPop .25s ease both; }
+
+    @media(max-width:900px){
+      .inner{grid-template-columns:1fr;gap:48px;}
+    }
+    @media(max-width:540px){
+      .inner{padding:0 20px;}
+      .title{font-size:26px;}
+    }
+  </style>
+</head>
+<body>
+
+<section class="section">
+  <div class="inner">
+
+    <!-- ══ LEFT ══ -->
+    <div class="left">
+      <span class="eyebrow"><span class="eyebrow-dot">✦</span> Meet Mira</span>
+      <h2 class="title">
+        You know your startup.<br/>
+        <span class="title-hl">Mira knows</span> who<br/>can build it.
+      </h2>
+      <p class="desc">Mira is your AI hiring consultant. She will:</p>
+
+      <ul class="bullets">
+        <li class="bullet-item" data-prompt="I need help defining the exact profile for my next hire." onclick="startLive(this)">
+          <span class="bring"><span class="bring-dot"></span></span>
+          Help define the exact profile your startup needs
+          <span class="try-hint">try →</span>
+        </li>
+        <li class="bullet-item" data-prompt="Which hiring model is right for my startup stage?" onclick="startLive(this)">
+          <span class="bring"><span class="bring-dot"></span></span>
+          Tell you which hiring model gets you there fastest
+          <span class="try-hint">try →</span>
+        </li>
+        <li class="bullet-item" data-prompt="Get me startup-ready profiles for a senior backend engineer." onclick="startLive(this)">
+          <span class="bring"><span class="bring-dot"></span></span>
+          Fetch startup-ready profiles in minutes
+          <span class="try-hint">try →</span>
+        </li>
+      </ul>
+
+      <a href="https://aayush-gupta90.github.io/Voice-AI-Recruiting-Agent/" target="_blank" class="cta">
+        <div class="cta-av">M</div>
+        Talk to Mira
+      </a>
+    </div>
+
+    <!-- ══ RIGHT — shell ══ -->
+    <div class="shell" id="shell">
+
+      <div class="shell-logo">
+        <div class="shell-logo-mark">U</div>
+        uplers
+      </div>
+
+      <div class="chrome">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <div class="chrome-title">Mira — AI Hiring Consultant</div>
+      </div>
+
+      <div class="mira-hdr">
+        <div class="mav">M</div>
+        <div>
+          <div class="hdr-name">Mira</div>
+          <div class="hdr-sub"><div class="pulse"></div>AI Hiring Consultant · Uplers</div>
+        </div>
+      </div>
+
+      <!-- ── viewport: holds demo layers ── -->
+      <div class="viewport" id="viewport">
+
+        <!-- FRAME 0: Mira's opener -->
+        <div class="layer" id="f0">
+          <div class="msgs">
+            <div class="msg">
+              <div class="mav-sm">M</div>
+              <div class="bubble">Hey — I looked up Lyzr.ai. Seed stage, AI-native, 28 people. What role are you trying to fill?</div>
+            </div>
+          </div>
+          <div class="input-bar">
+            <div class="input-field"><span style="color:#383838;">Type your message…</span></div>
+            <button class="send-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+
+        <!-- FRAME 1: founder typing -->
+        <div class="layer" id="f1">
+          <div class="msgs">
+            <div class="msg">
+              <div class="mav-sm">M</div>
+              <div class="bubble">Hey — I looked up Lyzr.ai. Seed stage, AI-native, 28 people. What role are you trying to fill?</div>
+            </div>
+          </div>
+          <div class="input-bar">
+            <div class="input-field">
+              <span class="typed-span" id="typed-text"></span><span class="cursor"></span>
+            </div>
+            <button class="send-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+
+        <!-- FRAME 2: sent, Mira typing -->
+        <div class="layer" id="f2">
+          <div class="msgs">
+            <div class="msg">
+              <div class="mav-sm">M</div>
+              <div class="bubble">Hey — I looked up Lyzr.ai. Seed stage, AI-native, 28 people. What role are you trying to fill?</div>
+            </div>
+            <div class="msg me">
+              <div class="bubble me">Senior backend engineer — needs to own infra from day one. Need someone in 3–4 weeks.</div>
+            </div>
+            <div class="msg">
+              <div class="mav-sm">M</div>
+              <div class="tdots"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+            </div>
+          </div>
+          <div class="input-bar">
+            <div class="input-field"><span style="color:#383838;">Type your message…</span></div>
+            <button class="send-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+
+        <!-- FRAME 3: profiles with startup-readiness bars -->
+        <div class="layer" id="f3">
+          <div class="msgs" style="padding-bottom:6px;">
+            <div class="msg me">
+              <div class="bubble me">Senior backend engineer — needs to own infra from day one. 3–4 weeks.</div>
+            </div>
+            <div class="msg">
+              <div class="mav-sm">M</div>
+              <div class="bubble">Here are your top matches — each screened across five startup-readiness dimensions.</div>
+            </div>
+            <div class="msg" style="align-items:flex-start;">
+              <div class="mav-sm" style="margin-top:3px;">M</div>
+              <div class="profile-wrap">
+                <div class="pcard pop1">
+                  <div class="pcard-top">
+                    <div class="pav" style="background:var(--yellow);">AK</div>
+                    <div><div class="pname">Arjun K.</div><div class="prole">Backend · 6 yrs · Ex-Razorpay</div></div>
+                    <div class="pscore"><div class="pscore-n">96</div><div class="pscore-l">Startup fit</div></div>
+                  </div>
+                  <div class="dim-bars">
+                    <div class="dbar-row"><span class="dbar-label">Intent</span><div class="dbar-track"><div class="dbar-fill fi" style="width:95%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Mindset</span><div class="dbar-track"><div class="dbar-fill fm" style="width:92%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Capability</span><div class="dbar-track"><div class="dbar-fill fc" style="width:97%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Alignment</span><div class="dbar-track"><div class="dbar-fill fa" style="width:90%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Risk</span><div class="dbar-track"><div class="dbar-fill fr" style="width:88%"></div></div></div>
+                  </div>
+                </div>
+                <div class="pcard pop2">
+                  <div class="pcard-top">
+                    <div class="pav" style="background:var(--yellow-soft);">SM</div>
+                    <div><div class="pname">Sneha M.</div><div class="prole">Backend · 5 yrs · Ex-Zepto</div></div>
+                    <div class="pscore"><div class="pscore-n">93</div><div class="pscore-l">Startup fit</div></div>
+                  </div>
+                  <div class="dim-bars">
+                    <div class="dbar-row"><span class="dbar-label">Intent</span><div class="dbar-track"><div class="dbar-fill fi" style="width:91%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Mindset</span><div class="dbar-track"><div class="dbar-fill fm" style="width:94%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Capability</span><div class="dbar-track"><div class="dbar-fill fc" style="width:89%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Alignment</span><div class="dbar-track"><div class="dbar-fill fa" style="width:92%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Risk</span><div class="dbar-track"><div class="dbar-fill fr" style="width:86%"></div></div></div>
+                  </div>
+                </div>
+                <div class="pcard pop3">
+                  <div class="pcard-top">
+                    <div class="pav" style="background:var(--yellow-pale);color:#555;">RV</div>
+                    <div><div class="pname">Rohan V.</div><div class="prole">Backend · 7 yrs · Ex-CRED</div></div>
+                    <div class="pscore"><div class="pscore-n">91</div><div class="pscore-l">Startup fit</div></div>
+                  </div>
+                  <div class="dim-bars">
+                    <div class="dbar-row"><span class="dbar-label">Intent</span><div class="dbar-track"><div class="dbar-fill fi" style="width:88%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Mindset</span><div class="dbar-track"><div class="dbar-fill fm" style="width:86%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Capability</span><div class="dbar-track"><div class="dbar-fill fc" style="width:93%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Alignment</span><div class="dbar-track"><div class="dbar-fill fa" style="width:87%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Risk</span><div class="dbar-track"><div class="dbar-fill fr" style="width:91%"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="input-bar">
+            <div class="input-field"><span style="color:#383838;">Type your message…</span></div>
+            <button class="send-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+
+        <!-- FRAME 4: founder asks tell me more -->
+        <div class="layer" id="f4">
+          <div class="msgs" style="padding-bottom:6px;">
+            <div class="msg">
+              <div class="mav-sm">M</div>
+              <div class="bubble">Here are your top 3 matches — screened across five startup-readiness dimensions.</div>
+            </div>
+            <div class="msg" style="align-items:flex-start;">
+              <div class="mav-sm" style="margin-top:3px;">M</div>
+              <div class="profile-wrap">
+                <div class="pcard sel flash">
+                  <div class="pcard-top">
+                    <div class="pav" style="background:var(--yellow);">AK</div>
+                    <div>
+                      <div class="pname">Arjun K. <span style="font-size:9px;color:var(--yellow);font-weight:700;">✓</span></div>
+                      <div class="prole">Backend · 6 yrs · Ex-Razorpay</div>
+                    </div>
+                    <div class="pscore"><div class="pscore-n">96</div><div class="pscore-l">Startup fit</div></div>
+                  </div>
+                  <div class="dim-bars">
+                    <div class="dbar-row"><span class="dbar-label">Intent</span><div class="dbar-track"><div class="dbar-fill fi" style="width:95%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Mindset</span><div class="dbar-track"><div class="dbar-fill fm" style="width:92%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Capability</span><div class="dbar-track"><div class="dbar-fill fc" style="width:97%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Alignment</span><div class="dbar-track"><div class="dbar-fill fa" style="width:90%"></div></div></div>
+                    <div class="dbar-row"><span class="dbar-label">Risk</span><div class="dbar-track"><div class="dbar-fill fr" style="width:88%"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="msg me pop4">
+              <div class="bubble me">Tell me more about Arjun.</div>
+            </div>
+            <div class="msg pop4">
+              <div class="mav-sm">M</div>
+              <div class="bubble" style="font-size:12px;line-height:1.6;color:#bbb;">Owned real-time infra at Razorpay with a team of two. High on intent — genuinely wants a startup, not a salary jump. Strong mindset signals: resourceful under constraint, doesn't wait for direction. Available in 2 weeks.</div>
+            </div>
+          </div>
+          <div class="input-bar">
+            <div class="input-field"><span style="color:#383838;">Type your message…</span></div>
+            <button class="send-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+
+        <!-- live chat overlay (hidden until bullet click) -->
+        <div class="live-view" id="live-view">
+          <div class="live-msgs" id="live-msgs"></div>
+          <div class="live-input-bar">
+            <input
+              class="live-input"
+              id="live-input"
+              type="text"
+              placeholder="Ask Mira anything…"
+              autocomplete="off"
+            />
+            <button class="send-btn" onclick="sendLive()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /viewport -->
+    </div><!-- /shell -->
+
+  </div>
+</section>
+
+<script>
+  /* ════════════════════════════════
+     DEMO LOOP
+  ════════════════════════════════ */
+  const TYPED = "Senior backend engineer — needs to own infra from day one. Need someone in 3–4 weeks.";
+  const DEMO_FRAMES = ['f0','f1','f2','f3','f4'];
+  let timers = [];
+  let demoRunning = true;
+
+  function showFrame(id) {
+    DEMO_FRAMES.forEach(f => {
+      const el = document.getElementById(f);
+      if (el) el.classList.remove('on');
+    });
+    const t = document.getElementById(id);
+    if (t) t.classList.add('on');
+  }
+
+  function after(ms, fn) {
+    const t = setTimeout(fn, ms);
+    timers.push(t);
+  }
+
+  function typeText(text, el, speed) {
+    let i = 0;
+    el.textContent = '';
+    const iv = setInterval(() => {
+      if (!demoRunning) { clearInterval(iv); return; }
+      if (i < text.length) { el.textContent += text[i++]; }
+      else { clearInterval(iv); }
+    }, speed);
+    timers.push(iv);
+  }
+
+  function stopDemo() {
+    demoRunning = false;
+    timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    timers = [];
+    DEMO_FRAMES.forEach(f => {
+      const el = document.getElementById(f);
+      if (el) el.classList.remove('on');
+    });
+  }
+
+  function runDemo() {
+    if (!demoRunning) return;
+    timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    timers = [];
+
+    showFrame('f0');
+
+    after(2200, () => {
+      if (!demoRunning) return;
+      showFrame('f1');
+      const el = document.getElementById('typed-text');
+      if (el) typeText(TYPED, el, 68);
+    });
+
+    after(8000, () => { if (demoRunning) showFrame('f2'); });
+    after(10600, () => { if (demoRunning) showFrame('f3'); });
+    after(15400, () => { if (demoRunning) showFrame('f4'); });
+    after(21000, () => { if (demoRunning) runDemo(); });
+  }
+
+  /* ════════════════════════════════
+     LIVE CHAT (bullet click)
+  ════════════════════════════════ */
+  const MIRA_RESPONSES = {
+    define: [
+      "Tell me about what you're building — product stage, team size, and what this person will own.",
+      "Got it. Based on that, the profile you need is someone who can move without a brief, make architectural calls independently, and thrive without a manager watching. That's a specific mindset, not just a skill set. Want me to draft the role spec?",
+    ],
+    model: [
+      "What stage are you at, and is this a business-critical role or a capacity hire?",
+      "For a business-critical role at seed stage, Full Service Hiring is the right call — you get a dedicated specialist who owns the process end-to-end. If it's capacity you need and timeline is tight, Contract Talent gets you deployed in under two weeks. Which fits better?",
+    ],
+    profiles: [
+      "What role and what does 'startup-ready' mean for your team specifically — ownership, speed, ambiguity tolerance?",
+      "Here's what I'd surface based on that brief.",
+    ],
+  };
+
+  let liveMode = false;
+
+  function startLive(el) {
+    const prompt = el.dataset.prompt;
+
+    // stop the demo loop cleanly
+    stopDemo();
+    liveMode = true;
+
+    // fade in live overlay (it's already absolutely positioned over the demo)
+    const liveView = document.getElementById('live-view');
+    const liveMsgs = document.getElementById('live-msgs');
+    liveMsgs.innerHTML = '';
+    liveView.classList.add('active');
+
+    // Mira's opener appears first
+    appendMsg(liveMsgs, 'mira', "Hey. What would you like help with today?");
+
+    // then the user's pre-filled prompt auto-sends after a short beat
+    setTimeout(() => {
+      appendMsg(liveMsgs, 'user', prompt);
+      setTimeout(() => mirareply(liveMsgs, prompt), 1000);
+    }, 700);
+
+    // focus the live input
+    setTimeout(() => {
+      const inp = document.getElementById('live-input');
+      if (inp) inp.focus();
+    }, 900);
+  }
+
+  function mirareply(container, prompt) {
+    // pick a canned reply based on prompt content
+    let key = 'define';
+    if (prompt.toLowerCase().includes('model') || prompt.toLowerCase().includes('hiring model')) key = 'model';
+    if (prompt.toLowerCase().includes('profile') || prompt.toLowerCase().includes('backend')) key = 'profiles';
+
+    showTyping(container, () => {
+      appendMsg(container, 'mira', MIRA_RESPONSES[key][0]);
+    });
+  }
+
+  function sendLive() {
+    const inp = document.getElementById('live-input');
+    const liveMsgs = document.getElementById('live-msgs');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    appendMsg(liveMsgs, 'user', text);
+    setTimeout(() => {
+      showTyping(liveMsgs, () => {
+        appendMsg(liveMsgs, 'mira', "Got it. Keep going — tell me more about what this person needs to own.");
+      });
+    }, 400);
+  }
+
+  // enter key sends
+  document.getElementById('live-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendLive(); }
+  });
+
+  function appendMsg(container, who, text) {
+    const row = document.createElement('div');
+    row.className = 'msg msg-new' + (who === 'user' ? ' me' : '');
+
+    if (who === 'mira') {
+      const av = document.createElement('div');
+      av.className = 'mav-sm';
+      av.textContent = 'M';
+      row.appendChild(av);
+    }
+
+    const b = document.createElement('div');
+    b.className = 'bubble' + (who === 'user' ? ' me' : '');
+    b.textContent = text;
+    row.appendChild(b);
+
+    container.appendChild(row);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function showTyping(container, done) {
+    const row = document.createElement('div');
+    row.className = 'msg msg-new';
+    const av = document.createElement('div');
+    av.className = 'mav-sm'; av.textContent = 'M';
+    row.appendChild(av);
+    const dots = document.createElement('div');
+    dots.className = 'tdots';
+    dots.innerHTML = '<div class="td"></div><div class="td"></div><div class="td"></div>';
+    row.appendChild(dots);
+    container.appendChild(row);
+    container.scrollTop = container.scrollHeight;
+
+    setTimeout(() => {
+      container.removeChild(row);
+      done();
+    }, 1200);
+  }
+
+  /* ── boot ── */
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(runDemo, 300);
+  });
+</script>
+
+</body>
+</html>
